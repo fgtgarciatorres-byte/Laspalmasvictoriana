@@ -1,0 +1,4 @@
+DM Sans (Colophon Foundry, Google) y Playfair Display (Claus Eggers Sørensen)
+Ambas se distribuyen con la SIL Open Font License, versión 1.1: https://openfontlicense.org
+Se permite usarlas, empaquetarlas y redistribuirlas con el juego, también gratis, siempre que
+no se vendan las fuentes por separado. Archivos: subconjuntos latin y latin-ext (WOFF2) de Google Fonts.

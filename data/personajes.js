@@ -1,0 +1,83 @@
+/* personajes.js · quién habla: nombre del guion → retrato/figura, nombre visible, etiqueta (Inventado / personaje del juego).
+   Regla de la Biblia: las personas reales NO hablan ni se dibujan como personajes con voz. Aquí solo hay personajes de ficción.
+   'v1916': usa la variante de 1916 (casos 2–4) si existe. 'gestos': tiene rejilla de expresiones (neutral, duda, sonrisa, tensión, pensativa). */
+window.RI_PJ = {
+  'NEREA': { id: 'nerea', n: 'Nerea Quintero', v1916: 1, gestos: 1 },
+  'CLARA': { id: 'clara', n: 'Clara Ruiz', v1916: 1, gestos: 1 },
+  'TATO': { id: 'tato', n: 'Tato Medina', v1916: 1, gestos: 1 },
+  'EVELYN': { id: 'evelyn', n: 'Miss Evelyn Shaw', v1916: 1, gestos: 1 },
+  'DR. ALEMÁN': { id: 'aleman', n: 'Dr. Gregorio Alemán', v1916: 1 },
+  'SOR INÉS': { id: 'ines', n: 'Sor Inés' },
+  'CANDELA': { id: 'candela', n: 'Candela Ojeda' },
+  'JUANILLO': { id: 'juanillo', n: 'Juanillo', v1916: 1 },
+  'SEBASTIÁN': { id: 'sebastian', n: 'Sebastián Melián' },
+  'RAMÓN': { id: 'ramon', n: 'Ramón Cabrera, capataz' },
+  'RIVERO': { id: 'rivero', n: 'Don Agustín Rivero' }, 'DON AGUSTÍN': { id: 'rivero', n: 'Don Agustín Rivero' },
+  'ANDRÉS': { id: 'andres', n: 'Andrés Perera, electricista' },
+  'HOLLIS': { id: 'hollis', n: 'Capitán Arthur Hollis' },
+  'PRYCE': { id: 'pryce', n: 'Owen Pryce, primer oficial' },
+  'DON ELADIO': { id: 'eladio', n: 'Don Eladio Ventura, director' },
+  'DOÑA ROSARIO': { id: 'rosario', n: 'Doña Rosario, administración' },
+  'MAESTRO CIRILO': { id: 'cirilo', n: 'Maestro Cirilo, regente' },
+  'LEANDRO': { id: 'leandro', n: 'Leandro Falcón' },
+  'ÑO BARTOLO': { id: 'bartolo', n: 'Ño Bartolo, voceador' },
+  'PEPE': { id: 'pepe', n: 'Pepe, cargador' }, 'CARGADOR 2': { id: 'pepe', n: 'Pepe, cargador' },
+  'CARGADOR 1': { n: 'Un cargador' }, 'CARGADOR 3': { n: 'Otro cargador' },
+  'AMALIA': { id: 'amalia', n: 'Doña Amalia Cifuentes' },
+  'DR. CIFUENTES': { id: 'cifuentes', n: 'Dr. Ezequiel Cifuentes' },
+  'ALBERS': { id: 'albers', n: 'Heinrich Albers', etq: 'Licencia' },
+  'PANCHO': { id: 'pancho', n: 'Pancho Rivero, prendero' },
+  'WARD': { id: 'ward', n: 'Capitán Elias Ward' },
+  'EBELING': { id: 'ebeling', n: 'Konrad Ebeling' },
+  'MATÍAS': { id: 'matias', n: 'Matías Rivero, de Atlántica' }, 'MATÍAS RIVERO': { id: 'matias', n: 'Matías Rivero, de Atlántica' },
+  'SEÑOR 1': { n: 'Un socio' }, 'SEÑOR 2': { n: 'Otro socio' }, 'PASANTE': { n: 'Un pasante' },
+  'ABASTECEDOR': { id: 'abastecedor', n: 'El abastecedor' }, 'EMPLEADO DE TELÉGRAFOS': { n: 'Empleado de Telégrafos' },
+  /* G2 · caso 3 (1918) */
+  'MERCEDES': { id: 'mercedes', n: 'Mercedes Afonso, panadera' }, 'MERCEDES AFONSO': { id: 'mercedes', n: 'Mercedes Afonso, panadera' },
+  'VEGA': { id: 'vega', n: 'Celestino Vega, almacenista' }, 'CELESTINO VEGA': { id: 'vega', n: 'Celestino Vega, almacenista' },
+  'DON FERMÍN': { id: 'fermin', n: 'Don Fermín, secretario de la Junta' },
+  'VECINA': { n: 'Una vecina' }, 'DEPENDIENTA': { n: 'La dependienta' },
+  /* G2 · caso 4 (1919) */
+  'LUGO': { id: 'lugo', n: 'Isidro Lugo, vocal de la Junta' }, 'ISIDRO LUGO': { id: 'lugo', n: 'Isidro Lugo, vocal de la Junta' },
+  'BATISTA': { id: 'batista', n: 'Nicolás Batista, Sindicato Católico' }, 'NICOLÁS BATISTA': { id: 'batista', n: 'Nicolás Batista, Sindicato Católico' },
+  'EMPLEADO': { n: 'Un empleado de la Junta' }, 'APRENDIZ': { id: 'aprendiz', n: 'La aprendiz' }, 'LOS DOS': { n: 'Tato y Batista' },
+  /* G3 · caso 5 (1919): Perera es Andrés Perera (Biblia: en 1919, encargado de turno en la central); Ruano, inventado */
+  'PERERA': { id: 'andres', n: 'Andrés Perera, encargado de turno' }, 'ANDRÉS PERERA': { id: 'andres', n: 'Andrés Perera, encargado de turno' },
+  'RUANO': { id: 'ruano', n: 'Adolfo Ruano, Carbones del Istmo' }, 'ADOLFO RUANO': { id: 'ruano', n: 'Adolfo Ruano, Carbones del Istmo' },
+  /* G3 · caso 6 (1918–1919): el empleado de la Junta de Obras (inventado, sin nombre) y el figurante del Registro */
+  'EMPLEADO DE LA JUNTA DE OBRAS': { id: 'empleado_junta', n: 'Un empleado de la Junta de Obras' },
+  'FIGURANTE DEL REGISTRO': { id: 'registrador', n: 'Un oficial del Registro' }
+};
+/* Fondos: palabra clave en la viñeta, la cabecera o la cartela → fondo (orden = prioridad). */
+window.RI_FONDOS_CLAVE = [
+  [/taller|cajas de tipos|componedor|m[aá]quina de pliego|plomo/i, 'taller_istmo'],
+  [/redacci[oó]n|despacho de cristal|mesa del fondo|corcho|El Istmo/i, 'redaccion_istmo'],
+  [/colecci[oó]n|archivo|hemeroteca|canje/i, 'archivo_lectura'],
+  [/terraza|Gabinete/i, 'gabinete_terraza_noche'],
+  [/consignataria|Hale, Morrow|oficina de los ingleses|oficina inglesa|m[aá]quina de escribir/i, 'oficina_consignataria'],
+  [/sala del hospital|cama|Sor In[eé]s|hospital/i, 'hospital_sala'],
+  [/Inspecci[oó]n|despacho de Nerea|credencial/i, 'inspeccion_despacho'],
+  [/casa de Candela|Candela|La Isleta|Isleta/i, 'casa_candela_isleta'],
+  [/prender[ií]a|calle de Cano|escaparate/i, 'prenderia_cano'],
+  [/consulta|Arenales|piano/i, 'consulta_cifuentes'],
+  [/despacho del (doctor|Dr)|Dr\. Alem[aá]n, en su/i, 'despacho_aleman'],
+  [/cubierta|vapor refugiado|refugiad/i, 'cubierta_vapor_refugiado'],
+  [/almac[eé]n/i, 'almacen_triana'],
+  [/cala|costa sur|quilla/i, 'cala_muda_ficticia'],
+  [/cuarto|convaleciente|Albers/i, 'cuarto_convaleciente'],
+  [/tienda|v[ií]veres|abastos/i, 'tienda_abastos'],
+  [/goleta|Ward|muelle vac[ií]o/i, 'muelle_vacio_dia'],
+  [/Triana|plaza/i, 'plaza_triana'],
+  [/tramo sin luz|tramo oscuro|de noche en el muelle|gabarra sin luz/i, 'muelle_carbonera_noche'],
+  [/muelle|carbonera|b[aá]scula|sacos|carbón|puerto|bah[ií]a|dique/i, 'muelle_carbonera_bruma'],
+  /* G2 (los casos 3 y 4 fijan el fondo por página; estas claves solo sirven de respaldo) */
+  [/Junta Local|Junta de Subsistencias/i, 'junta_despacho'],
+  [/cocina econ[oó]mica/i, 'cocina_economica'],
+  [/horno/i, 'horno_pequeno'],
+  [/confiter[ií]a|dulces/i, 'confiteria_triana'],
+  [/obra p[uú]blica/i, 'obra_publica'],
+  [/Casa del Pueblo|centro obrero/i, 'casa_del_pueblo_1919'],
+  [/Sindicato Cat[oó]lico/i, 'sindicato_catolico'],
+  [/mercado|Vegueta/i, 'mercado_vegueta'],
+  [/plancha/i, 'plancha_carboneo_dia']
+];
