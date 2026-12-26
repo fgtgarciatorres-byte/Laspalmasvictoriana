@@ -1,19 +1,118 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark" />
-  <title>RI Las Palmas · Estación carbonera (proto v3)</title>
-  <meta name="description" content="Proto v3 visual: Día 1 audiencia → vapor o caso reportero Memoria del aluvión (Clara) → Gabinete. Fondos 16:9. Sin violencia. Offline." />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2B241C">
+<meta name="description" content="RI Las Palmas · Aventura gráfica de periodismo de investigación (Las Palmas, 1910–1919) para 4.º de ESO.">
+<title>Las Palmas victoriana · RI Las Palmas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icono-192.png">
+<link rel="apple-touch-icon" href="icons/icono-180.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/ri.css">
 </head>
 <body>
-  <div id="app" role="application" aria-label="Prototipo RI Las Palmas">
-    <noscript>
-      <p style="padding:1rem;color:#f3e6d0">Necesitas JavaScript para jugar este prototipo offline.</p>
-    </noscript>
-  </div>
-  <script src="game.js" defer></script>
+<div id="app">
+  <!-- PORTADA -->
+  <section id="scr-portada" class="scr activa" aria-label="Portada">
+    <div class="portada-fondo"><img src="img/fondos/gabinete_terraza_noche.webp" alt=""><canvas class="anim" data-anim="noche"></canvas></div>
+    <div class="portada-caja">
+      <p class="portada-ante">Las Palmas de Gran Canaria · 1910–1919</p>
+      <h1 class="portada-titulo">Las Palmas <span>victoriana</span></h1>
+      <p class="portada-sub">Una aventura de periodismo de investigación</p>
+      <div id="perfilesCaja" class="perfiles"></div>
+      <div class="portada-botones">
+        <button id="btnJugar" class="btn btn-grande">Entrar en el Gabinete</button>
+        <button id="btnPerfiles" class="btn btn-sec">Partidas guardadas</button>
+        <button id="btnCreditos" class="btn btn-sec">Créditos y fuentes</button>
+      </div>
+      <p class="portada-pie">Sin violencia · Lo inventado se marca como <b>Inventado</b> · Funciona sin conexión</p>
+    </div>
+  </section>
+  <!-- HUB: el Gabinete Literario de noche -->
+  <section id="scr-hub" class="scr" aria-label="El Gabinete Literario, de noche">
+    <div class="escenario"><img class="fondo" src="img/fondos/gabinete_terraza_noche.webp" alt="Terraza del Gabinete Literario, de noche"><canvas class="anim" data-anim="noche"></canvas></div>
+    <header class="hud hud-hub">
+      <div class="hud-titulo"><b>Gabinete Literario</b><span>La terraza, de noche</span></div>
+      <div class="hud-botones">
+        <button class="hbtn" data-acc="cuaderno" title="Cuaderno de Clara" aria-label="Cuaderno de Clara">✎<span>Cuaderno</span></button>
+        <button class="hbtn" data-acc="planas" title="Archivo de planas" aria-label="Archivo de planas">▤<span>Planas</span></button>
+        <button class="hbtn" data-acc="sonido" title="Sonido" aria-label="Sonido">♪<span>Sonido</span></button>
+        <button class="hbtn" data-acc="docente" title="Panel docente" aria-label="Panel docente">⌂<span>Docente</span></button>
+        <button class="hbtn" data-acc="menu" title="Menú" aria-label="Menú">☰<span>Menú</span></button>
+      </div>
+    </header>
+    <div id="hubCasos" class="hub-casos" role="list"></div>
+    <div id="hubVoz" class="hub-voz"></div>
+  </section>
+  <!-- ESCENA -->
+  <section id="scr-escena" class="scr" aria-label="Escena">
+    <div class="escenario" id="escenario">
+      <img class="fondo" id="fondo" alt="">
+      <img class="fondo fondo-b" id="fondoB" alt="" aria-hidden="true">
+      <canvas class="anim" id="animEscena"></canvas>
+      <div id="figuras" class="figuras" aria-hidden="true"></div>
+      <div id="cartela" class="cartela" hidden></div>
+    </div>
+    <header class="hud">
+      <div class="hud-titulo" id="hudTitulo"><b></b><span></span></div>
+      <div class="hud-reloj" id="hudReloj" title="Reloj"></div>
+      <div class="hud-botones">
+        <button class="hbtn" data-acc="cuaderno" aria-label="Cuaderno">✎<span>Cuaderno</span><i class="punto" hidden></i></button>
+        <button class="hbtn" data-acc="historial" aria-label="Historial de la conversación">↺<span>Historial</span></button>
+        <button class="hbtn" data-acc="sonido" aria-label="Sonido">♪<span>Sonido</span></button>
+        <button class="hbtn" data-acc="menu" aria-label="Menú">☰<span>Menú</span></button>
+      </div>
+    </header>
+    <div id="barra" class="barra" aria-live="polite">
+      <div class="barra-retrato"><img id="barraImg" alt=""><span id="barraIni"></span></div>
+      <div class="barra-cuerpo">
+        <div class="barra-quien" id="barraQuien"></div>
+        <div class="barra-texto" id="barraTexto"></div>
+        <div class="barra-ops" id="barraOps" role="group"></div>
+      </div>
+      <button class="barra-seguir" id="barraSeguir" aria-label="Seguir">▸</button>
+    </div>
+    <div id="duelo" class="duelo" hidden>
+      <div class="duelo-rival"><img alt=""><div><b></b><p></p></div></div>
+      <div class="duelo-marcador"><span class="duelo-nombre-a"></span><span class="botones-a"></span><em>·</em><span class="botones-b"></span><span class="duelo-nombre-b"></span></div>
+    </div>
+  </section>
+  <!-- MESA DE REDACCIÓN -->
+  <section id="scr-mesa" class="scr" aria-label="Mesa de redacción"><div id="mesa" class="mesa"></div></section>
+</div>
+<div id="modal" class="modal" hidden><div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="modalTitulo"><h2 id="modalTitulo"></h2><div id="modalCuerpo" class="modal-cuerpo"></div><div id="modalBotones" class="modal-botones"></div><button class="modal-x" id="modalX" aria-label="Cerrar">×</button></div></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<noscript>Este juego necesita JavaScript.</noscript>
+<script src="js/actualizar.js"></script>
+<script src="js/core.js"></script>
+<script src="js/perfiles.js"></script>
+<script src="js/sonido.js"></script>
+<script src="js/anim.js"></script>
+<script src="data/arte.js"></script>
+<script src="data/personajes.js"></script>
+<script src="data/escenarios.js"></script>
+<script src="data/casos.js"></script>
+<script src="data/c1_guion.js"></script>
+<script src="data/c2_guion.js"></script>
+<script src="data/c3_guion.js"></script>
+<script src="data/c4_guion.js"></script>
+<script src="data/c5_guion.js"></script>
+<script src="data/c6_guion.js"></script>
+<script src="data/logica_comun.js"></script>
+<script src="data/c1_logica.js"></script>
+<script src="data/c2_logica.js"></script>
+<script src="data/c3_logica.js"></script>
+<script src="data/c4_logica.js"></script>
+<script src="data/c5_logica.js"></script>
+<script src="data/c6_logica.js"></script>
+<script src="js/escena.js"></script>
+<script src="js/cuaderno.js"></script>
+<script src="js/duelo.js"></script>
+<script src="js/mesa.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/docente.js"></script>
+<script src="js/hub.js"></script>
 </body>
 </html>
